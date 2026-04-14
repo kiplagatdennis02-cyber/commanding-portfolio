@@ -16,8 +16,10 @@ const Index = () => {
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMobileMenu(false);
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
   };
 
   return (
