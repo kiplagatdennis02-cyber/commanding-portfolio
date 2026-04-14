@@ -57,6 +57,13 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        terminal: {
+          cyan: "hsl(var(--terminal-cyan))",
+          yellow: "hsl(var(--terminal-yellow))",
+          magenta: "hsl(var(--terminal-magenta))",
+          red: "hsl(var(--terminal-red))",
+          blue: "hsl(var(--terminal-blue))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
