@@ -287,19 +287,12 @@ const Index = () => {
           <FadeIn>
             <SpacedHeading text="Education" className="text-foreground mb-12" />
           </FadeIn>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="max-w-md">
             <FadeIn delay={0.1}>
               <div className="bg-card rounded-2xl p-8 border border-border">
                 <h3 className="text-xl font-semibold mb-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>BSc Computer Technology</h3>
                 <p className="text-primary mb-2">Multimedia University of Kenya</p>
                 <p className="text-muted-foreground text-sm">September 2015 — January 2018</p>
-              </div>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <div className="bg-card rounded-2xl p-8 border border-border">
-                <h3 className="text-xl font-semibold mb-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>KCSE — A- (Minus)</h3>
-                <p className="text-primary mb-2">Mother of Apostles Seminary</p>
-                <p className="text-muted-foreground text-sm">Completed 2014</p>
               </div>
             </FadeIn>
           </div>
