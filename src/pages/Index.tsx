@@ -162,22 +162,17 @@ const Index = () => {
           </FadeIn>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { name: "FarmerLink", desc: "Supply chain management & M&E platform for WFP to ensure farmer sustainability.", tech: ["React", "Node.js", "MongoDB", "React Native"], highlight: true },
-              { name: "Medixplus", desc: "Integrated EMR system deployed across 3 sub-county hospitals in Kenya.", tech: ["React", "Node.js", "MongoDB"] },
-              { name: "Apollo Pay", desc: "Decentralized front-end for utility payments in East Africa via blockchain.", tech: ["Ether.js", "Near.js"] },
-              { name: "JARVIS | BRAIN", desc: "Dashboard integrating Shell's Big Data for worker safety communications.", tech: ["React", "LESS"] },
-              { name: "Seamless", desc: "Meeting room booking application with real-time availability.", tech: ["React Native", "Firebase", "GraphQL"] },
-              { name: "Galaxy Connect", desc: "Biometric payment system with barcode scanner fallback.", tech: ["Native Android"] },
+              { name: "FarmerLink", desc: "Supply chain management & M&E platform for WFP to ensure farmer sustainability.", highlight: true },
+              { name: "Medixplus", desc: "Integrated EMR system deployed across 3 sub-county hospitals in Kenya." },
+              { name: "Apollo Pay", desc: "Decentralized front-end for utility payments in East Africa via blockchain." },
+              { name: "JARVIS | BRAIN", desc: "Dashboard integrating Shell's Big Data for worker safety communications." },
+              { name: "Seamless", desc: "Meeting room booking application with real-time availability." },
+              { name: "Galaxy Connect", desc: "Biometric payment system with barcode scanner fallback." },
             ].map((p, i) => (
               <FadeIn key={p.name} delay={i * 0.1}>
                 <div className={`rounded-2xl p-6 border h-full flex flex-col ${p.highlight ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border"}`}>
-                  <TypeWriter text={p.name} speed={50} delay={i * 200} className={`text-xl font-semibold mb-2 block`} as="h3" />
-                  <TypeWriter text={p.desc} speed={12} delay={i * 200 + 400} className={`text-sm mb-4 flex-1 block ${p.highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`} as="p" />
-                  <div className="flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <span key={t} className={`text-xs px-3 py-1 rounded-full ${p.highlight ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{t}</span>
-                    ))}
-                  </div>
+                  <TypeWriter text={p.name} speed={80} delay={i * 300} className={`text-xl font-semibold mb-2 block`} as="h3" />
+                  <TypeWriter text={p.desc} speed={40} delay={i * 300 + 600} className={`text-sm mb-4 flex-1 block ${p.highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`} as="p" />
                 </div>
               </FadeIn>
             ))}
