@@ -25,3 +25,46 @@ export function SpacedHeading({ text, className = "" }: { text: string; classNam
     </h2>
   );
 }
+
+export function TypeWriter({
+  text,
+  speed = 30,
+  delay = 0,
+  className = "",
+  as: Tag = "span",
+}: {
+  text: string;
+  speed?: number;
+  delay?: number;
+  className?: string;
+  as?: "span" | "p" | "h1" | "h2" | "h3" | "div" | "li";
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref as any, { once: true, margin: "-30px" });
+  const [displayed, setDisplayed] = useState("");
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    if (!isInView) return;
+    const timer = setTimeout(() => setStarted(true), delay);
+    return () => clearTimeout(timer);
+  }, [isInView, delay]);
+
+  useEffect(() => {
+    if (!started) return;
+    if (displayed.length >= text.length) return;
+    const timer = setTimeout(() => {
+      setDisplayed(text.slice(0, displayed.length + 1));
+    }, speed);
+    return () => clearTimeout(timer);
+  }, [started, displayed, text, speed]);
+
+  return (
+    <Tag ref={ref as any} className={className}>
+      {displayed}
+      {started && displayed.length < text.length && (
+        <span className="inline-block w-[2px] h-[1em] bg-current align-text-bottom ml-[1px] animate-pulse" />
+      )}
+    </Tag>
+  );
+}
