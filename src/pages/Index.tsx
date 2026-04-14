@@ -83,9 +83,20 @@ const Index = () => {
               />
             </AnimatePresence>
           </div>
-          {/* Center static image (larger) */}
+          {/* Center cycling image (larger) */}
           <div className="relative overflow-hidden">
-            <img src={portfolioImg} alt="" className="w-full h-full object-cover" />
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={`center-${sideIndex}`}
+                src={SIDE_IMAGES[(sideIndex + 1) % SIDE_IMAGES.length]}
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
+                initial={{ opacity: 0, scale: 1.1 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 1.2, ease: "easeInOut" }}
+              />
+            </AnimatePresence>
           </div>
           {/* Right cycling image (offset by 3) */}
           <div className="relative overflow-hidden">
