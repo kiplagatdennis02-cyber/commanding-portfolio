@@ -68,10 +68,10 @@ const Index = () => {
         </div>
         <div className="relative z-10 h-full flex flex-col justify-end pb-20 px-8 md:px-16">
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }}>
-            <TypeWriter text="Denis Kiplagat" speed={60} className="text-5xl md:text-8xl font-light text-white tracking-wide block" as="h1" />
+            <TypeWriter text="Denis Kiplagat" speed={90} className="text-5xl md:text-8xl font-light text-white tracking-wide block" as="h1" />
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 1.2 }}>
-            <TypeWriter text="Full-Stack Developer & Founder" speed={40} delay={1200} className="text-white/60 text-lg md:text-xl mt-4 block" as="p" />
+            <TypeWriter text="Full-Stack Developer & Founder" speed={65} delay={1200} className="text-white/60 text-lg md:text-xl mt-4 block" as="p" />
           </motion.div>
         </div>
       </section>
@@ -81,7 +81,7 @@ const Index = () => {
         <FadeIn>
           <TypeWriter
             text="Building technology that transforms communities and empowers sustainable futures"
-            speed={25}
+            speed={45}
             className="text-3xl md:text-5xl font-light tracking-wide text-muted-foreground leading-tight"
             as="h2"
           />
@@ -95,17 +95,17 @@ const Index = () => {
             <img src={portfolioImg} alt="Denis Kiptoo Kiplagat" className="w-full max-w-md rounded-2xl shadow-xl" />
           </FadeIn>
           <FadeIn delay={0.2}>
-            <TypeWriter text="Meet Denis Kiptoo Kiplagat" speed={35} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-6 block" as="h2" />
+            <TypeWriter text="Meet Denis Kiptoo Kiplagat" speed={60} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-6 block" as="h2" />
             <TypeWriter
               text="Founder of Mastoni Enterprises and a passionate full-stack developer, I build systems that solve real problems — from hospital management platforms used across Kenya's sub-county hospitals to agri-tech tools for the World Food Programme."
-              speed={15}
+              speed={35}
               delay={1200}
               className="text-muted-foreground leading-relaxed text-base md:text-lg mb-6 block"
               as="p"
             />
             <TypeWriter
               text="With expertise spanning React, Node.js, blockchain, and mobile development, I've architected solutions in healthcare, education, fintech, and sustainable agriculture. I believe technology should serve communities, and I strive to make that vision a reality every day."
-              speed={15}
+              speed={35}
               delay={5500}
               className="text-muted-foreground leading-relaxed text-base md:text-lg block"
               as="p"
@@ -128,12 +128,12 @@ const Index = () => {
       {/* Skills */}
       <section className="py-20 md:py-28 px-8 md:px-16 max-w-7xl mx-auto">
         <FadeIn>
-          <TypeWriter text="Technical Expertise" speed={40} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
+          <TypeWriter text="Technical Expertise" speed={65} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
         </FadeIn>
         <div className="grid md:grid-cols-2 gap-8">
           <FadeIn delay={0.1}>
             <div className="bg-card rounded-2xl p-8 border border-border">
-              <TypeWriter text="Expert" speed={50} className="text-primary font-semibold text-lg mb-4 block" as="h3" />
+              <TypeWriter text="Expert" speed={75} className="text-primary font-semibold text-lg mb-4 block" as="h3" />
               <div className="flex flex-wrap gap-3">
                 {["React", "React Native", "Node.js", "MongoDB", "TypeScript", "JavaScript", "Android", "Web3", "Ether.js", "Near.js"].map((s) => (
                   <span key={s} className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium">{s}</span>
@@ -143,7 +143,7 @@ const Index = () => {
           </FadeIn>
           <FadeIn delay={0.2}>
             <div className="bg-card rounded-2xl p-8 border border-border">
-              <TypeWriter text="Intermediate" speed={50} className="text-accent font-semibold text-lg mb-4 block" as="h3" />
+              <TypeWriter text="Intermediate" speed={75} className="text-accent font-semibold text-lg mb-4 block" as="h3" />
               <div className="flex flex-wrap gap-3">
                 {["Python", "Go", "Rust", "SQL", "Next.js", "Nest.js", "GraphQL", "Docker", "Solidity", "ML", "GCP", "Kotlin"].map((s) => (
                   <span key={s} className="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium">{s}</span>
@@ -158,7 +158,7 @@ const Index = () => {
       <section id="projects" className="bg-section-alt py-20 md:py-28 px-8 md:px-16">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
-            <TypeWriter text="Projects & Impact" speed={40} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
+            <TypeWriter text="Projects & Impact" speed={65} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
           </FadeIn>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
@@ -172,7 +172,7 @@ const Index = () => {
               <FadeIn key={p.name} delay={i * 0.1}>
                 <div className={`rounded-2xl p-6 border h-full flex flex-col ${p.highlight ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border"}`}>
                   <TypeWriter text={p.name} speed={80} delay={i * 300} className={`text-xl font-semibold mb-2 block`} as="h3" />
-                  <TypeWriter text={p.desc} speed={40} delay={i * 300 + 600} className={`text-sm mb-4 flex-1 block ${p.highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`} as="p" />
+                  <TypeWriter text={p.desc} speed={65} delay={i * 300 + 600} className={`text-sm mb-4 flex-1 block ${p.highlight ? "text-primary-foreground/80" : "text-muted-foreground"}`} as="p" />
                 </div>
               </FadeIn>
             ))}
@@ -183,7 +183,7 @@ const Index = () => {
       {/* Experience */}
       <section id="experience" className="py-20 md:py-28 px-8 md:px-16 max-w-7xl mx-auto">
         <FadeIn>
-          <TypeWriter text="Experience" speed={50} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
+          <TypeWriter text="Experience" speed={75} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
         </FadeIn>
         <div className="space-y-8">
           {[
@@ -196,13 +196,13 @@ const Index = () => {
           ].map((e, i) => (
             <FadeIn key={i} delay={i * 0.05}>
               <div className="grid md:grid-cols-[200px_1fr] gap-4 md:gap-8 pb-8 border-b border-border last:border-0">
-                <TypeWriter text={e.period} speed={30} className="text-sm text-muted-foreground font-medium block" as="span" />
+                <TypeWriter text={e.period} speed={75} className="text-sm text-muted-foreground font-medium block" as="span" />
                 <div>
-                  <TypeWriter text={e.company} speed={35} className="text-lg font-semibold block" as="h3" />
-                  <TypeWriter text={e.role} speed={30} delay={400} className="text-primary text-sm mb-2 block" as="p" />
+                  <TypeWriter text={e.company} speed={60} className="text-lg font-semibold block" as="h3" />
+                  <TypeWriter text={e.role} speed={75} delay={400} className="text-primary text-sm mb-2 block" as="p" />
                   <ul className="space-y-1">
                     {e.duties.map((d, j) => (
-                      <TypeWriter key={j} text={`• ${d}`} speed={15} delay={700 + j * 300} className="text-muted-foreground text-sm block" as="li" />
+                      <TypeWriter key={j} text={`• ${d}`} speed={35} delay={700 + j * 300} className="text-muted-foreground text-sm block" as="li" />
                     ))}
                   </ul>
                 </div>
@@ -216,10 +216,10 @@ const Index = () => {
       <section className="bg-section-alt py-20 md:py-28 px-8 md:px-16">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
-            <TypeWriter text="Presentations" speed={40} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-4 block" as="h2" />
+            <TypeWriter text="Presentations" speed={65} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-4 block" as="h2" />
             <TypeWriter
               text="Presented FarmerLink to the World Food Programme — a technology platform for supply chain management and data-driven decision making for sustainable farming."
-              speed={15}
+              speed={35}
               delay={600}
               className="text-muted-foreground text-lg mb-10 max-w-2xl block"
               as="p"
@@ -240,7 +240,7 @@ const Index = () => {
       {/* Gallery */}
       <section id="gallery" className="py-20 md:py-28 px-8 md:px-16 max-w-7xl mx-auto">
         <FadeIn>
-          <TypeWriter text="Gallery" speed={50} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
+          <TypeWriter text="Gallery" speed={75} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
         </FadeIn>
         <div className="columns-2 md:columns-3 gap-4 space-y-4">
           {[gallery1, gallery2, gallery3, gallery4, gallery5, gallery6].map((img, i) => (
@@ -257,14 +257,14 @@ const Index = () => {
       <section className="bg-section-alt py-20 md:py-28 px-8 md:px-16">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
-            <TypeWriter text="Education" speed={50} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
+            <TypeWriter text="Education" speed={75} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
           </FadeIn>
           <div className="max-w-md">
             <FadeIn delay={0.1}>
               <div className="bg-card rounded-2xl p-8 border border-border">
-                <TypeWriter text="BSc Computer Technology" speed={35} className="text-xl font-semibold mb-1 block" as="h3" />
-                <TypeWriter text="Multimedia University of Kenya" speed={30} delay={800} className="text-primary mb-2 block" as="p" />
-                <TypeWriter text="September 2015 — January 2018" speed={25} delay={1600} className="text-muted-foreground text-sm block" as="p" />
+                <TypeWriter text="BSc Computer Technology" speed={60} className="text-xl font-semibold mb-1 block" as="h3" />
+                <TypeWriter text="Multimedia University of Kenya" speed={75} delay={800} className="text-primary mb-2 block" as="p" />
+                <TypeWriter text="September 2015 — January 2018" speed={45} delay={1600} className="text-muted-foreground text-sm block" as="p" />
               </div>
             </FadeIn>
           </div>
@@ -274,10 +274,10 @@ const Index = () => {
       {/* Contact */}
       <section id="contact" className="py-20 md:py-28 px-8 md:px-16 max-w-7xl mx-auto text-center">
         <FadeIn>
-          <TypeWriter text="Get In Touch" speed={50} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-6 block" as="h2" />
+          <TypeWriter text="Get In Touch" speed={75} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-6 block" as="h2" />
           <TypeWriter
             text="Have a project in mind or want to collaborate? Let's connect."
-            speed={20}
+            speed={40}
             delay={700}
             className="text-muted-foreground text-lg mb-10 max-w-lg mx-auto block"
             as="p"
