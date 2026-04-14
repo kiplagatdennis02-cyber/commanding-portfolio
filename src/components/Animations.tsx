@@ -40,14 +40,20 @@ export function TypeWriter({
   as?: "span" | "p" | "h1" | "h2" | "h3" | "div" | "li";
 }) {
   const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref as any, { once: true, margin: "-30px" });
+  const isInView = useInView(ref as any, { once: false, margin: "-30px" });
   const [displayed, setDisplayed] = useState("");
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
-    if (!isInView) return;
-    const timer = setTimeout(() => setStarted(true), delay);
-    return () => clearTimeout(timer);
+    if (isInView) {
+      setDisplayed("");
+      setStarted(false);
+      const timer = setTimeout(() => setStarted(true), delay);
+      return () => clearTimeout(timer);
+    } else {
+      setDisplayed("");
+      setStarted(false);
+    }
   }, [isInView, delay]);
 
   useEffect(() => {
