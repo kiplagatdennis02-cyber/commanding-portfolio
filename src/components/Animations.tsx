@@ -40,29 +40,34 @@ export function TypeWriter({
   as?: "span" | "p" | "h1" | "h2" | "h3" | "div" | "li";
 }) {
   const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref as any, { once: false, margin: "-10px" });
+  const isInView = useInView(ref as any, { once: true, margin: "-10px" });
   const [displayed, setDisplayed] = useState("");
   const [started, setStarted] = useState(false);
+  const [hasTriggered, setHasTriggered] = useState(false);
   const rafRef = useRef<number>(0);
   const lastTimeRef = useRef<number>(0);
   const indexRef = useRef<number>(0);
 
   useEffect(() => {
-    if (isInView) {
-      setDisplayed("");
-      indexRef.current = 0;
-      setStarted(false);
-      const timer = setTimeout(() => setStarted(true), delay);
-      return () => clearTimeout(timer);
-    } else {
-      setDisplayed("");
-      indexRef.current = 0;
-      setStarted(false);
-    }
-  }, [isInView, delay]);
+    if (!isInView || hasTriggered) return;
+
+    indexRef.current = 0;
+    lastTimeRef.current = 0;
+    setDisplayed("");
+    setStarted(false);
+
+    const timer = setTimeout(() => {
+      setHasTriggered(true);
+      setStarted(true);
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [isInView, hasTriggered, delay]);
 
   useEffect(() => {
     if (!started) return;
+
+    lastTimeRef.current = 0;
 
     const step = (timestamp: number) => {
       if (!lastTimeRef.current) lastTimeRef.current = timestamp;
@@ -82,7 +87,10 @@ export function TypeWriter({
     };
 
     rafRef.current = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      lastTimeRef.current = 0;
+    };
   }, [started, text, speed]);
 
   return (
