@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import portfolioImg from "@/assets/portfolio.jpeg";
 import gallery1 from "@/assets/gallery/1.jpeg";
@@ -8,12 +8,21 @@ import gallery4 from "@/assets/gallery/4.jpeg";
 import gallery5 from "@/assets/gallery/5.jpeg";
 import gallery6 from "@/assets/gallery/6.jpeg";
 import { FadeIn, TypeWriter, CyclingTypeWriter } from "@/components/Animations";
-
 const NAV_ITEMS = ["Home", "About", "Projects", "Experience", "Gallery", "Contact"];
+
+const SIDE_IMAGES = [gallery1, gallery2, gallery3, gallery4, gallery5, gallery6];
 
 const Index = () => {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [sideIndex, setSideIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSideIndex((prev) => (prev + 1) % SIDE_IMAGES.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   const scrollTo = (id: string) => {
     setMobileMenu(false);
@@ -58,12 +67,41 @@ const Index = () => {
 
       {/* Hero */}
       <section id="home" className="relative h-screen overflow-hidden">
-        <div className="absolute inset-0 grid grid-cols-3">
-          {[gallery3, portfolioImg, gallery4].map((img, i) => (
-            <div key={i} className="relative overflow-hidden">
-              <img src={img} alt="" className="w-full h-full object-cover" />
-            </div>
-          ))}
+        <div className="absolute inset-0 grid grid-cols-[1fr_1.6fr_1fr]">
+          {/* Left cycling image */}
+          <div className="relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={`left-${sideIndex}`}
+                src={SIDE_IMAGES[sideIndex]}
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
+                initial={{ opacity: 0, scale: 1.1 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 1.2, ease: "easeInOut" }}
+              />
+            </AnimatePresence>
+          </div>
+          {/* Center static image (larger) */}
+          <div className="relative overflow-hidden">
+            <img src={portfolioImg} alt="" className="w-full h-full object-cover" />
+          </div>
+          {/* Right cycling image (offset by 3) */}
+          <div className="relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={`right-${sideIndex}`}
+                src={SIDE_IMAGES[(sideIndex + 3) % SIDE_IMAGES.length]}
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
+                initial={{ opacity: 0, scale: 1.1 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 1.2, ease: "easeInOut" }}
+              />
+            </AnimatePresence>
+          </div>
           <div className="absolute inset-0 bg-hero-overlay/70" />
         </div>
         <div className="relative z-10 h-full flex flex-col justify-end pb-20 px-8 md:px-16">
