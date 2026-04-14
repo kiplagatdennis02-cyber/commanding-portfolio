@@ -40,30 +40,50 @@ export function TypeWriter({
   as?: "span" | "p" | "h1" | "h2" | "h3" | "div" | "li";
 }) {
   const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref as any, { once: false, margin: "-30px" });
+  const isInView = useInView(ref as any, { once: false, margin: "-10px" });
   const [displayed, setDisplayed] = useState("");
   const [started, setStarted] = useState(false);
+  const rafRef = useRef<number>(0);
+  const lastTimeRef = useRef<number>(0);
+  const indexRef = useRef<number>(0);
 
   useEffect(() => {
     if (isInView) {
       setDisplayed("");
+      indexRef.current = 0;
       setStarted(false);
       const timer = setTimeout(() => setStarted(true), delay);
       return () => clearTimeout(timer);
     } else {
       setDisplayed("");
+      indexRef.current = 0;
       setStarted(false);
     }
   }, [isInView, delay]);
 
   useEffect(() => {
     if (!started) return;
-    if (displayed.length >= text.length) return;
-    const timer = setTimeout(() => {
-      setDisplayed(text.slice(0, displayed.length + 1));
-    }, speed);
-    return () => clearTimeout(timer);
-  }, [started, displayed, text, speed]);
+
+    const step = (timestamp: number) => {
+      if (!lastTimeRef.current) lastTimeRef.current = timestamp;
+      const elapsed = timestamp - lastTimeRef.current;
+
+      if (elapsed >= speed) {
+        lastTimeRef.current = timestamp;
+        indexRef.current += 1;
+        if (indexRef.current <= text.length) {
+          setDisplayed(text.slice(0, indexRef.current));
+        }
+      }
+
+      if (indexRef.current < text.length) {
+        rafRef.current = requestAnimationFrame(step);
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [started, text, speed]);
 
   return (
     <Tag ref={ref as any} className={className}>
