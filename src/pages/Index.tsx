@@ -115,9 +115,9 @@ const Index = () => {
           </div>
           <div className="absolute inset-0 bg-hero-overlay/70" />
         </div>
-        <div className="relative z-10 h-full flex flex-col justify-end pb-20 px-8 md:px-16">
+        <div className="relative z-10 h-full flex flex-col justify-center md:justify-end pb-0 md:pb-20 px-8 md:px-16">
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }}>
-            <TypeWriter text="Denis Kiplagat" speed={90} className="text-5xl md:text-8xl font-light text-white tracking-wide block" as="h1" />
+            <TypeWriter text="Denis Kiplagat" speed={90} className="text-6xl md:text-8xl font-light text-white tracking-wide block" as="h1" />
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 1.2 }} className="mt-4">
             <span className="text-lg md:text-xl text-[hsl(120,100%,65%)] font-mono">
