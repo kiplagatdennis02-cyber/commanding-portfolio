@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
 
 export function FadeIn({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -72,5 +72,54 @@ export function TypeWriter({
         <span className="inline-block w-[2px] h-[1em] bg-current align-text-bottom ml-[1px] animate-pulse" />
       )}
     </Tag>
+  );
+}
+
+export function CyclingTypeWriter({
+  texts,
+  speed = 70,
+  deleteSpeed = 40,
+  pauseDuration = 2000,
+  className = "",
+}: {
+  texts: string[];
+  speed?: number;
+  deleteSpeed?: number;
+  pauseDuration?: number;
+  className?: string;
+}) {
+  const [textIndex, setTextIndex] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = texts[textIndex];
+
+    if (!isDeleting && displayed.length < current.length) {
+      const timer = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), speed);
+      return () => clearTimeout(timer);
+    }
+
+    if (!isDeleting && displayed.length === current.length) {
+      const timer = setTimeout(() => setIsDeleting(true), pauseDuration);
+      return () => clearTimeout(timer);
+    }
+
+    if (isDeleting && displayed.length > 0) {
+      const timer = setTimeout(() => setDisplayed(displayed.slice(0, -1)), deleteSpeed);
+      return () => clearTimeout(timer);
+    }
+
+    if (isDeleting && displayed.length === 0) {
+      setIsDeleting(false);
+      setTextIndex((prev) => (prev + 1) % texts.length);
+    }
+  }, [displayed, isDeleting, textIndex, texts, speed, deleteSpeed, pauseDuration]);
+
+  return (
+    <span className={className}>
+      {displayed}
+      <span className="inline-block w-[2px] h-[1em] bg-current align-text-bottom ml-[1px] animate-pulse" />
+    </span>
   );
 }

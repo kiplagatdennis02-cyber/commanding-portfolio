@@ -7,7 +7,7 @@ import gallery3 from "@/assets/gallery/3.jpeg";
 import gallery4 from "@/assets/gallery/4.jpeg";
 import gallery5 from "@/assets/gallery/5.jpeg";
 import gallery6 from "@/assets/gallery/6.jpeg";
-import { FadeIn, TypeWriter } from "@/components/Animations";
+import { FadeIn, TypeWriter, CyclingTypeWriter } from "@/components/Animations";
 
 const NAV_ITEMS = ["Home", "About", "Projects", "Experience", "Gallery", "Contact"];
 
@@ -70,8 +70,16 @@ const Index = () => {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }}>
             <TypeWriter text="Denis Kiplagat" speed={90} className="text-5xl md:text-8xl font-light text-white tracking-wide block" as="h1" />
           </motion.div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 1.2 }}>
-            <TypeWriter text="Full-Stack Developer & Founder" speed={65} delay={1200} className="text-white/60 text-lg md:text-xl mt-4 block" as="p" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 1.2 }} className="mt-4">
+            <span className="text-lg md:text-xl text-[hsl(120,100%,65%)] font-mono">
+              <span className="text-white/40">~/portfolio $ </span>
+              <CyclingTypeWriter
+                texts={["Full-Stack Developer & Founder", "Web Developer", "IT Consultant"]}
+                speed={70}
+                deleteSpeed={40}
+                pauseDuration={2500}
+              />
+            </span>
           </motion.div>
         </div>
       </section>
