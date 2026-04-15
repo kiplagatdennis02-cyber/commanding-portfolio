@@ -123,7 +123,7 @@ const Index = () => {
             <span className="text-lg md:text-xl text-[hsl(120,100%,65%)] font-mono">
               <span className="text-white/40">~/portfolio $ </span>
               <CyclingTypeWriter
-                texts={["Full-Stack Developer & Founder", "Web Developer", "IT Consultant"]}
+                texts={["Full-Stack Developer", "Web Developer", "IT Consultant"]}
                 speed={70}
                 deleteSpeed={40}
                 pauseDuration={2500}
