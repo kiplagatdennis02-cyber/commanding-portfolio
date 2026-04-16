@@ -344,7 +344,8 @@ const Index = () => {
                   <div className={`h-0.5 bg-gradient-to-r from-primary to-accent transition-all duration-700 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
                 </div>
               </FadeIn>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
