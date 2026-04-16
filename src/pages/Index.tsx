@@ -460,15 +460,16 @@ const Index = () => {
           <p className="text-muted-foreground text-xs font-mono">
             © {new Date().getFullYear()} Denis Kiptoo Kiplagat
           </p>
-          <div className="flex items-center gap-4 text-[10px] font-mono text-muted-foreground/40">
+          {/* Sticky system status */}
+          <div className="fixed bottom-4 right-4 md:relative md:bottom-auto md:right-auto flex items-center gap-4 text-[10px] font-mono text-muted-foreground/40 bg-background/90 backdrop-blur-xl border border-primary/20 rounded-lg px-4 py-2 md:bg-transparent md:backdrop-blur-none md:border-none md:px-0 md:py-0 neon-glow md:shadow-none z-40">
             <span className="flex items-center gap-1.5">
               <span className="w-1 h-1 rounded-full bg-primary animate-pulse" />
               SYSTEM_ONLINE
             </span>
             <span>•</span>
             <span>UPTIME: {formatUptime(uptime)}</span>
-            <span>•</span>
-            <span>BUILT_IN_KENYA 🇰🇪</span>
+            <span className="hidden md:inline">•</span>
+            <span className="hidden md:inline">BUILT_IN_KENYA 🇰🇪</span>
           </div>
         </div>
       </footer>
