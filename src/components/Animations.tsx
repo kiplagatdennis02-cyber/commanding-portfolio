@@ -139,8 +139,11 @@ export function CyclingTypeWriter({
     }
 
     if (isDeleting && displayed.length === 0) {
-      setIsDeleting(false);
-      setTextIndex((prev) => (prev + 1) % texts.length);
+      const timer = setTimeout(() => {
+        setIsDeleting(false);
+        setTextIndex((prev) => (prev + 1) % texts.length);
+      }, 100);
+      return () => clearTimeout(timer);
     }
   }, [displayed, isDeleting, textIndex, texts, speed, deleteSpeed, pauseDuration]);
 
