@@ -34,6 +34,7 @@ const Index = () => {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [sideIndex, setSideIndex] = useState(0);
+  const [selectedProject, setSelectedProject] = useState<string | null>("FarmerLink");
   const [uptime, setUptime] = useState(0);
 
   useEffect(() => {
@@ -315,27 +316,32 @@ const Index = () => {
               { name: "JARVIS | BRAIN", desc: "Dashboard integrating Shell's Big Data for worker safety communications.", tech: ["React", "D3.js", "API"] },
               { name: "Seamless", desc: "Meeting room booking application with real-time availability.", tech: ["React Native", "Firebase"] },
               { name: "Galaxy Connect", desc: "Biometric payment system with barcode scanner fallback.", tech: ["Android", "Kotlin", "API"] },
-            ].map((p, i) => (
+            ].map((p, i) => {
+              const isActive = selectedProject === p.name;
+              return (
               <FadeIn key={p.name} delay={i * 0.1}>
-                <div className={`group rounded-2xl p-6 h-full flex flex-col transition-all duration-500 ${
-                  p.highlight
-                    ? "bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/40 neon-glow hover:neon-glow-strong"
-                    : "glass-card hover:border-primary/30 hover:neon-glow"
-                }`}>
+                <div
+                  onClick={() => setSelectedProject(isActive ? null : p.name)}
+                  className={`group rounded-2xl p-6 h-full flex flex-col cursor-pointer transition-all duration-500 ${
+                    isActive
+                      ? "bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/40 neon-glow-strong"
+                      : "glass-card hover:border-primary/30 hover:neon-glow"
+                  }`}
+                >
                   {/* Project header */}
                   <div className="flex items-center gap-2 mb-3">
-                    <span className={`w-1.5 h-1.5 rounded-full ${p.highlight ? "bg-primary animate-pulse" : "bg-muted-foreground/30"}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-primary animate-pulse" : "bg-muted-foreground/30"}`} />
                     <span className="font-mono text-[10px] text-muted-foreground/40 uppercase tracking-widest">PROJECT_{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <h3 className="text-xl font-semibold mb-2">{p.name}</h3>
-                  <p className={`text-sm mb-4 flex-1 ${p.highlight ? "text-primary/80" : "text-muted-foreground"}`}>{p.desc}</p>
+                  <p className={`text-sm mb-4 flex-1 ${isActive ? "text-primary/80" : "text-muted-foreground"}`}>{p.desc}</p>
                   {/* Tech tags */}
                   <div className="flex flex-wrap gap-2 mb-3">
                     {p.tech.map((t) => (
-                      <span key={t} className="text-[10px] font-mono px-2 py-0.5 rounded bg-primary/5 text-primary/60 border border-primary/10">{t}</span>
+                      <span key={t} className={`text-[10px] font-mono px-2 py-0.5 rounded border transition-colors ${isActive ? "bg-primary/15 text-primary border-primary/30" : "bg-primary/5 text-primary/60 border-primary/10"}`}>{t}</span>
                     ))}
                   </div>
-                  <div className="h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-primary to-accent transition-all duration-700" />
+                  <div className={`h-0.5 bg-gradient-to-r from-primary to-accent transition-all duration-700 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
                 </div>
               </FadeIn>
             ))}
