@@ -48,7 +48,7 @@ export const experience = [
     company: "Mastoni Enterprises",
     role: "Founder & Lead Developer",
     duties: [
-      "Architected Medixplus — EMR system used in 3 sub-county hospitals",
+      "Architected Medixplus — EMR system used in 4+ sub-county hospitals",
       "Developed biometric attendance system",
       "Offer Starlink Internet connectivity services",
       "Developed school Information Management system",
@@ -127,7 +127,7 @@ export const projects = [
   },
   {
     name: "Medixplus",
-    description: "Integrated electronic medical records system deployed across 3 sub-county hospitals in Kenya.",
+    description: "Integrated electronic medical records system deployed across 4+ sub-county hospitals in Kenya.",
     tech: ["React", "Node.js", "MongoDB"],
     link: null,
   },
