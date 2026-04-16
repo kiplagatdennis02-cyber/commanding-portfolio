@@ -67,30 +67,20 @@ export function TypeWriter({
   useEffect(() => {
     if (!started) return;
 
-    lastTimeRef.current = 0;
+    let timeoutId: ReturnType<typeof setTimeout>;
 
-    const step = (timestamp: number) => {
-      if (!lastTimeRef.current) lastTimeRef.current = timestamp;
-      const elapsed = timestamp - lastTimeRef.current;
-
-      if (elapsed >= speed) {
-        lastTimeRef.current = timestamp;
-        indexRef.current += 1;
-        if (indexRef.current <= text.length) {
-          setDisplayed(text.slice(0, indexRef.current));
-        }
+    const tick = () => {
+      indexRef.current += 1;
+      if (indexRef.current <= text.length) {
+        setDisplayed(text.slice(0, indexRef.current));
       }
-
       if (indexRef.current < text.length) {
-        rafRef.current = requestAnimationFrame(step);
+        timeoutId = setTimeout(tick, speed);
       }
     };
 
-    rafRef.current = requestAnimationFrame(step);
-    return () => {
-      cancelAnimationFrame(rafRef.current);
-      lastTimeRef.current = 0;
-    };
+    timeoutId = setTimeout(tick, speed);
+    return () => clearTimeout(timeoutId);
   }, [started, text, speed]);
 
   return (
