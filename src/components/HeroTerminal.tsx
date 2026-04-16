@@ -174,8 +174,17 @@ export const HeroTerminal = () => {
                   if (suggestion) setInput(suggestion);
                 }
               }}
-              className="w-full bg-transparent outline-none text-[hsl(120,80%,75%)] font-mono text-xs placeholder:text-[hsl(120,30%,35%)] caret-[hsl(120,70%,55%)]"
-              placeholder="type a command..."
+              className="w-full bg-transparent outline-none text-transparent font-mono text-xs caret-transparent"
+              placeholder=""
+              spellCheck={false}
+              autoComplete="off"
+              autoCapitalize="off"
+            />
+            {/* Visible text + blinking cursor */}
+            <span className="absolute top-0 left-0 pointer-events-none text-xs font-mono whitespace-pre">
+              <span className="text-[hsl(120,80%,75%)]">{input}</span>
+              <span className="inline-block w-[6px] h-[14px] bg-[hsl(120,70%,55%)] align-middle animate-[blink_1s_step-end_infinite]" />
+            </span>
               spellCheck={false}
               autoComplete="off"
               autoCapitalize="off"
