@@ -15,30 +15,12 @@ const COMMANDS: Record<string, { output: string[]; scrollTo?: string }> = {
       "  clear        → Clear terminal",
     ],
   },
-  about: {
-    output: ["→ Navigating to About section..."],
-    scrollTo: "about",
-  },
-  projects: {
-    output: ["→ Navigating to Projects section..."],
-    scrollTo: "projects",
-  },
-  skills: {
-    output: ["→ Scrolling to Technical Expertise..."],
-    scrollTo: "skills",
-  },
-  experience: {
-    output: ["→ Navigating to Experience section..."],
-    scrollTo: "experience",
-  },
-  gallery: {
-    output: ["→ Navigating to Gallery section..."],
-    scrollTo: "gallery",
-  },
-  contact: {
-    output: ["→ Navigating to Contact section..."],
-    scrollTo: "contact",
-  },
+  about: { output: ["→ Navigating to About section..."], scrollTo: "about" },
+  projects: { output: ["→ Navigating to Projects section..."], scrollTo: "projects" },
+  skills: { output: ["→ Scrolling to Technical Expertise..."], scrollTo: "skills" },
+  experience: { output: ["→ Navigating to Experience section..."], scrollTo: "experience" },
+  gallery: { output: ["→ Navigating to Gallery section..."], scrollTo: "gallery" },
+  contact: { output: ["→ Navigating to Contact section..."], scrollTo: "contact" },
   whoami: {
     output: [
       "Denis Kiptoo Kiplagat",
@@ -74,10 +56,7 @@ export const HeroTerminal = () => {
     const trimmed = input.trim().toLowerCase();
     if (!trimmed) return;
 
-    const newLines: Line[] = [
-      ...lines,
-      { type: "input", text: trimmed },
-    ];
+    const newLines: Line[] = [...lines, { type: "input", text: trimmed }];
 
     if (trimmed === "clear") {
       setLines([{ type: "output", text: 'Terminal cleared. Type "help" for commands.' }]);
@@ -88,9 +67,7 @@ export const HeroTerminal = () => {
 
     const cmd = COMMANDS[trimmed];
     if (cmd) {
-      cmd.output.forEach((line) => {
-        newLines.push({ type: "output", text: line });
-      });
+      cmd.output.forEach((line) => newLines.push({ type: "output", text: line }));
       if (cmd.scrollTo) {
         setTimeout(() => {
           document.getElementById(cmd.scrollTo!)?.scrollIntoView({ behavior: "smooth" });
@@ -109,9 +86,7 @@ export const HeroTerminal = () => {
   const handleChange = (val: string) => {
     setInput(val);
     if (val.length > 0) {
-      const match = SUGGESTIONS.find(
-        (s) => s.startsWith(val.toLowerCase()) && s !== val.toLowerCase()
-      );
+      const match = SUGGESTIONS.find((s) => s.startsWith(val.toLowerCase()) && s !== val.toLowerCase());
       setSuggestion(match || "");
     } else {
       setSuggestion("");
@@ -129,39 +104,36 @@ export const HeroTerminal = () => {
         inputRef.current?.focus();
       }}
     >
-      <div className="rounded-xl border border-[hsl(120,60%,40%)]/40 bg-black/60 backdrop-blur-md shadow-[0_0_30px_rgba(0,255,65,0.12)] overflow-hidden">
+      <div className="rounded-xl border border-primary/30 bg-background/80 backdrop-blur-xl neon-glow overflow-hidden">
         {/* Title bar */}
-        <div className="flex items-center gap-2 px-4 py-2.5 bg-[hsl(120,60%,8%)] border-b border-[hsl(120,60%,40%)]/20">
-          <span className="w-2.5 h-2.5 rounded-full bg-[hsl(0,80%,55%)]" />
+        <div className="flex items-center gap-2 px-4 py-2.5 bg-primary/5 border-b border-primary/20">
+          <span className="w-2.5 h-2.5 rounded-full bg-destructive" />
           <span className="w-2.5 h-2.5 rounded-full bg-[hsl(45,90%,55%)]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[hsl(120,70%,45%)]" />
-          <span className="ml-3 text-[hsl(120,60%,55%)] text-[10px] font-mono tracking-wider opacity-70">
+          <span className="w-2.5 h-2.5 rounded-full bg-primary" />
+          <span className="ml-3 text-primary/60 text-[10px] font-mono tracking-wider">
             navigate@portfolio — bash
           </span>
         </div>
 
         {/* Output area */}
-        <div
-          ref={scrollRef}
-          className="px-4 py-3 max-h-44 overflow-y-auto font-mono text-xs leading-relaxed scrollbar-thin"
-        >
+        <div ref={scrollRef} className="px-4 py-3 max-h-44 overflow-y-auto font-mono text-xs leading-relaxed">
           {lines.map((line, i) => (
             <div key={i} className="whitespace-pre-wrap">
               {line.type === "input" ? (
                 <span>
-                  <span className="text-[hsl(120,70%,55%)]">❯ </span>
-                  <span className="text-[hsl(120,80%,75%)]">{line.text}</span>
+                  <span className="text-primary">❯ </span>
+                  <span className="text-primary/80">{line.text}</span>
                 </span>
               ) : (
-                <span className="text-[hsl(120,50%,65%)]">{line.text}</span>
+                <span className="text-muted-foreground">{line.text}</span>
               )}
             </div>
           ))}
         </div>
 
         {/* Input */}
-        <div className="flex items-center gap-2 px-4 py-2.5 border-t border-[hsl(120,60%,40%)]/15 bg-black/40">
-          <span className="text-[hsl(120,70%,55%)] text-xs font-mono">❯</span>
+        <div className="flex items-center gap-2 px-4 py-2.5 border-t border-primary/15 bg-primary/[0.02]">
+          <span className="text-primary text-xs font-mono">❯</span>
           <div className="relative flex-1">
             <input
               ref={inputRef}
@@ -175,20 +147,18 @@ export const HeroTerminal = () => {
                 }
               }}
               className="w-full bg-transparent outline-none text-transparent font-mono text-xs caret-transparent"
-              placeholder=""
               spellCheck={false}
               autoComplete="off"
               autoCapitalize="off"
             />
-            {/* Visible text + blinking cursor */}
             <span className="absolute top-0 left-0 pointer-events-none text-xs font-mono whitespace-pre">
-              <span className="text-[hsl(120,80%,75%)]">{input}</span>
-              <span className="inline-block w-[6px] h-[14px] bg-[hsl(120,70%,55%)] align-middle animate-[blink_1s_step-end_infinite]" />
+              <span className="text-primary">{input}</span>
+              <span className="inline-block w-[6px] h-[14px] bg-primary align-middle animate-[blink_1s_step-end_infinite]" />
             </span>
             {suggestion && input && (
               <span className="absolute top-0 left-0 pointer-events-none text-xs font-mono">
                 <span className="invisible">{input}</span>
-                <span className="text-[hsl(120,40%,35%)]">{suggestion.slice(input.length)}</span>
+                <span className="text-primary/25">{suggestion.slice(input.length)}</span>
               </span>
             )}
           </div>
