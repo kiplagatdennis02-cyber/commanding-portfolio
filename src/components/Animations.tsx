@@ -116,33 +116,48 @@ export function CyclingTypeWriter({
   pauseDuration?: number;
   className?: string;
 }) {
-  const [textIndex, setTextIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
+  const state = useRef({ textIndex: 0, charIndex: 0, isDeleting: false, isPaused: false });
 
   useEffect(() => {
-    const current = texts[textIndex];
+    let timeoutId: ReturnType<typeof setTimeout>;
 
-    if (!isDeleting && displayed.length < current.length) {
-      const timer = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), speed);
-      return () => clearTimeout(timer);
-    }
+    const tick = () => {
+      const s = state.current;
+      const current = texts[s.textIndex];
 
-    if (!isDeleting && displayed.length === current.length) {
-      const timer = setTimeout(() => setIsDeleting(true), pauseDuration);
-      return () => clearTimeout(timer);
-    }
+      if (s.isPaused) {
+        s.isPaused = false;
+        s.isDeleting = true;
+        timeoutId = setTimeout(tick, deleteSpeed);
+        return;
+      }
 
-    if (isDeleting && displayed.length > 0) {
-      const timer = setTimeout(() => setDisplayed(displayed.slice(0, -1)), deleteSpeed);
-      return () => clearTimeout(timer);
-    }
+      if (!s.isDeleting) {
+        s.charIndex++;
+        setDisplayed(current.slice(0, s.charIndex));
+        if (s.charIndex >= current.length) {
+          s.isPaused = true;
+          timeoutId = setTimeout(tick, pauseDuration);
+        } else {
+          timeoutId = setTimeout(tick, speed);
+        }
+      } else {
+        s.charIndex--;
+        setDisplayed(current.slice(0, s.charIndex));
+        if (s.charIndex <= 0) {
+          s.isDeleting = false;
+          s.textIndex = (s.textIndex + 1) % texts.length;
+          timeoutId = setTimeout(tick, speed);
+        } else {
+          timeoutId = setTimeout(tick, deleteSpeed);
+        }
+      }
+    };
 
-    if (isDeleting && displayed.length === 0) {
-      setIsDeleting(false);
-      setTextIndex((prev) => (prev + 1) % texts.length);
-    }
-  }, [displayed, isDeleting, textIndex, texts, speed, deleteSpeed, pauseDuration]);
+    timeoutId = setTimeout(tick, speed);
+    return () => clearTimeout(timeoutId);
+  }, [texts, speed, deleteSpeed, pauseDuration]);
 
   return (
     <span className={className}>
