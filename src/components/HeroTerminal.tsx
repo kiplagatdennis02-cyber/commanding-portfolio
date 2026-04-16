@@ -185,10 +185,6 @@ export const HeroTerminal = () => {
               <span className="text-[hsl(120,80%,75%)]">{input}</span>
               <span className="inline-block w-[6px] h-[14px] bg-[hsl(120,70%,55%)] align-middle animate-[blink_1s_step-end_infinite]" />
             </span>
-              spellCheck={false}
-              autoComplete="off"
-              autoCapitalize="off"
-            />
             {suggestion && input && (
               <span className="absolute top-0 left-0 pointer-events-none text-xs font-mono">
                 <span className="invisible">{input}</span>
