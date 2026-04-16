@@ -76,7 +76,7 @@ const Index = () => {
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <span className="font-bold text-lg tracking-tight font-mono">
-              <span className="text-primary">dk</span>
+              <span className="text-primary">deniskiptookiplagat</span>
               <span className="text-muted-foreground">@</span>
               <span className="text-foreground">portfolio</span>
             </span>
