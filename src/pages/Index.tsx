@@ -10,6 +10,7 @@ import gallery6 from "@/assets/gallery/6.jpeg";
 import { FadeIn, TypeWriter, CyclingTypeWriter } from "@/components/Animations";
 import { HeroTerminal } from "@/components/HeroTerminal";
 import { CyberpunkBackground } from "@/components/CyberpunkBackground";
+import { HackerImageLoader } from "@/components/HackerImageLoader";
 import { SectionHeader, TechBadge, StatusLine, HUDCorners } from "@/components/TechUI";
 
 const NAV_ITEMS = ["Home", "About", "Projects", "Experience", "Gallery", "Contact"];
@@ -209,15 +210,7 @@ const Index = () => {
             <HUDCorners className="p-2">
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 via-accent/20 to-primary/30 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                <img src={portfolioImg} alt="Denis Kiptoo Kiplagat" className="relative w-full max-w-md rounded-xl" />
-                {/* Image overlay data */}
-                <div className="absolute bottom-4 left-4 right-4 bg-background/80 backdrop-blur-md rounded-lg p-3 font-mono text-[10px] text-primary/60 flex items-center justify-between">
-                  <span>SCAN: COMPLETE</span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                    VERIFIED
-                  </span>
-                </div>
+                <HackerImageLoader src={portfolioImg} alt="Denis Kiptoo Kiplagat" className="max-w-md" />
               </div>
             </HUDCorners>
           </FadeIn>
