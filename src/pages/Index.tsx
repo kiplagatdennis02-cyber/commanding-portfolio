@@ -8,6 +8,7 @@ import gallery4 from "@/assets/gallery/4.jpeg";
 import gallery5 from "@/assets/gallery/5.jpeg";
 import gallery6 from "@/assets/gallery/6.jpeg";
 import { FadeIn, TypeWriter, CyclingTypeWriter } from "@/components/Animations";
+import { HeroTerminal } from "@/components/HeroTerminal";
 const NAV_ITEMS = ["Home", "About", "Projects", "Experience", "Gallery", "Contact"];
 
 const SIDE_IMAGES = [gallery1, gallery2, gallery3, gallery4, gallery5, gallery6];
@@ -130,6 +131,7 @@ const Index = () => {
               />
             </span>
           </motion.div>
+          <HeroTerminal />
         </div>
       </section>
 
@@ -183,7 +185,7 @@ const Index = () => {
       </div>
 
       {/* Skills */}
-      <section className="py-20 md:py-28 px-8 md:px-16 max-w-7xl mx-auto">
+      <section id="skills" className="py-20 md:py-28 px-8 md:px-16 max-w-7xl mx-auto">
         <FadeIn>
           <TypeWriter text="Technical Expertise" speed={65} className="text-3xl md:text-5xl font-light tracking-wide text-foreground mb-12 block" as="h2" />
         </FadeIn>
