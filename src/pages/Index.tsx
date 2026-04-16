@@ -9,6 +9,7 @@ import gallery5 from "@/assets/gallery/5.jpeg";
 import gallery6 from "@/assets/gallery/6.jpeg";
 import { FadeIn, TypeWriter, CyclingTypeWriter } from "@/components/Animations";
 import { HeroTerminal } from "@/components/HeroTerminal";
+import { CyberpunkBackground } from "@/components/CyberpunkBackground";
 
 const NAV_ITEMS = ["Home", "About", "Projects", "Experience", "Gallery", "Contact"];
 const SIDE_IMAGES = [gallery1, gallery2, gallery3, gallery4, gallery5, gallery6];
@@ -34,6 +35,8 @@ const Index = () => {
 
   return (
     <div className="bg-background text-foreground grid-bg relative">
+      {/* 3D particle background */}
+      <CyberpunkBackground />
       {/* Ambient glow orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/5 rounded-full blur-[120px]" />
