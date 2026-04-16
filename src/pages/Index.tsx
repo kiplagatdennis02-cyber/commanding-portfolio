@@ -155,24 +155,27 @@ const Index = () => {
           </motion.div>
 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }}>
-            <h1 className="text-5xl md:text-8xl font-light tracking-wide gradient-text">
-              <TypeWriter text="deniskiptookiplagat@" speed={90} as="span" />
+            <TypeWriter text="Build. Solve. Scale." speed={90} className="text-5xl md:text-8xl font-light tracking-wide block gradient-text" as="h1" />
+          </motion.div>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 1.2 }} className="mt-4">
+            <span className="text-lg md:text-xl text-primary font-mono">
+              <span className="text-muted-foreground">~/portfolio $ </span>
               <CyclingTypeWriter
-                texts={["portfolio", "developer", "innovator", "engineer"]}
+                texts={["Full Stack Developer", "Software Engineer", "IT Consultant"]}
                 speed={70}
                 deleteSpeed={40}
-                pauseDuration={2000}
+                pauseDuration={2500}
               />
-            </h1>
+            </span>
           </motion.div>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 1.8 }}
-            className="mt-8 text-muted-foreground max-w-lg text-base md:text-lg font-mono"
+            className="mt-4 text-muted-foreground max-w-lg text-sm md:text-base font-mono"
           >
             <span className="text-primary/40">/** </span>
-            I design and ship fast, secure and reliable systems
+            I design and ship fast, secure, and reliable systems for web and business.
             <span className="text-primary/40"> */</span>
           </motion.p>
           <HeroTerminal />
